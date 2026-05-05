@@ -4,7 +4,7 @@
 
 <h1>Responsible AI Toolkit Platform</h1>
 
-<p><strong>The Strategic Architecture for Ethical AI Governance, Safety Monitoring, and Model Trustworthiness</strong></p>
+<p><strong>The Strategic Architecture for Ethical AI Governance, Safety Monitoring, and Model Trustworthiness.</strong></p>
 
 [![Standard: Ethical AI](https://img.shields.io/badge/Standard-Ethical--AI-teal.svg?style=for-the-badge&labelColor=000000)]()
 [![Status: Production--Ready](https://img.shields.io/badge/Status-Production--Ready-blue.svg?style=for-the-badge&labelColor=000000)]()
@@ -13,7 +13,7 @@
 <br/>
 
 > **"Trust is the ultimate performance metric for Artificial Intelligence."** 
-> Responsible AI Toolkit is an enterprise-grade platform designed to operationalize the principles of ethical, safe, and transparent AI. It provides the structured evaluation, safety filtering, and governance orchestration required to ensure that AI systems—from traditional ML to generative LLMs—behave according to organizational values and regulatory requirements. By treating responsibility as a first-class engineering concern, it enables organizations to innovate with confidence while maintaining an immutable audit trail of ethical compliance.
+> **Responsible AI Toolkit** is an enterprise-grade platform designed to operationalize the principles of ethical, safe, and transparent AI. It provides the structured evaluation, safety filtering, and governance orchestration required to ensure that AI systems—from traditional ML to generative LLMs—behave according to organizational values and regulatory requirements.
 
 </div>
 
@@ -21,417 +21,262 @@
 
 ## 🏛️ Executive Summary
 
-The rapid adoption of AI introduces significant risks related to bias, toxicity, and lack of transparency. Organizations fail to manage these risks not because of a lack of ethical intent, but because of fragmented, manual processes for model evaluation and policy enforcement.
+The rapid adoption of AI introduces significant risks related to bias, toxicity, and lack of transparency. Organizations often fail to manage these risks not because of a lack of ethical intent, but because of fragmented, manual processes for model evaluation and policy enforcement that cannot keep pace with AI development.
 
-This platform provides the **Ethical AI Control Plane**. It implements a complete **Trust Pipeline**—from automated bias detection and safety filtering to reasoning trace generation and multi-dimensional risk scoring. By operationalizing AI governance, it ensures that your AI strategy is not just powerful, but principled, audited, and aligned with the strategic trust profile of the enterprise.
+This platform provides the **Ethical AI Control Plane**. It implements a complete **Trust Intelligence Framework**, enabling Ethics Officers and ML Engineers to manage AI responsibility as a first-class citizen. By automating the detection of bias and the generation of explainability traces, we ensure that every organizational model is architected for safety, audited for compliance, and improved with strategic precision.
+
+---
+
+## 📐 Architecture Storytelling: Principal Reference Models
+
+### 1. Principal Architecture: Global Responsible AI Governance & Ethics Plane
+This diagram illustrates the end-to-end flow from AI output generation to fairness scanning, toxicity filtering, explainability trace generation, and institutional audit logging.
+
+```mermaid
+graph LR
+    %% Subgraph Definitions
+    subgraph AIWorkload["AI Workload Sources"]
+        direction TB
+        LLM["Generative LLMs (OpenAI/Anthropic)"]
+        ML["Traditional ML Models (Scikit/XGB)"]
+        Vision["Computer Vision Systems"]
+    end
+
+    subgraph IntelligenceEngine["Trust Intelligence Hub"]
+        direction TB
+        API["FastAPI Ethics Gateway"]
+        Fairness["Fairness & Bias Analyzer"]
+        Moderator["Safety & Toxicity Shield"]
+        XAI["Explainability (XAI) Engine"]
+    end
+
+    subgraph EvaluationPlane["Robustness & Safety Lab"]
+        direction TB
+        Adversarial["Adversarial Attack Testing"]
+        Drift["Model Drift & Perf Monitor"]
+        Guardrails["Operational AI Guardrails"]
+    end
+
+    subgraph OperationsHub["Institutional Ethics Hub"]
+        direction TB
+        Dash["Ethics Posture Dashboard"]
+        Compliance["EU AI Act / NIST Auditor"]
+        Scorecard["Organizational AI Scorecard"]
+    end
+
+    subgraph DevOps["Toolkit-as-Code Orchestration"]
+        direction TB
+        GitOps["GitOps Ethical Policies"]
+        TF["Terraform Audit Modules"]
+        Lake["Forensic AI Decision Lake"]
+    end
+
+    %% Flow Arrows
+    AIWorkload -->|1. Generate Output| API
+    API -->|2. Scan for Bias| Fairness
+    Fairness -->|3. Filter Toxicity| Moderator
+    Moderator -->|4. Generate Trace| XAI
+    XAI -->|5. Verify Result| API
+    
+    API -->|6. Robustness Check| EvaluationPlane
+    EvaluationPlane -->|7. Update Posture| Dash
+    
+    API -->|8. Visualize Trust| Dash
+    Dash -->|9. Generate Attestation| Compliance
+    Dash -->|10. Aggregate KPI| Scorecard
+    
+    GitOps -->|11. Push Policies| API
+    TF -->|12. Provision Hub| IntelligenceEngine
+    API -->|13. Archive Decision| Lake
+
+    %% Styling
+    classDef workload fill:#f5f5f5,stroke:#616161,stroke-width:2px;
+    classDef intel fill:#e0f2f1,stroke:#004d40,stroke-width:2px;
+    classDef evaluate fill:#e3f2fd,stroke:#0d47a1,stroke-width:2px;
+    classDef ops fill:#f3e5f5,stroke:#4a148c,stroke-width:2px;
+    classDef devops fill:#fffde7,stroke:#f57f17,stroke-width:2px;
+
+    class AIWorkload workload;
+    class IntelligenceEngine intel;
+    class EvaluationPlane evaluate;
+    class OperationsHub ops;
+    class DevOps devops;
+```
+
+### 2. The AI Ethics Lifecycle Management Flow
+The continuous path of an AI model from initial design and training to ethical auditing and real-time safety monitoring.
+
+```mermaid
+graph LR
+    Design["Ethical Design"] --> Train["Train & Evaluate"]
+    Train --> Audit["Pre-Deployment Audit"]
+    Audit --> Monitor["Live Safety Monitoring"]
+    Monitor --> Mitigate["Bias Mitigation Loop"]
+```
+
+### 3. Bias & Fairness Detection Loop
+Automated scanning of model predictions and training data to identify and remediate demographic parity violations.
+
+```mermaid
+graph TD
+    Data["Model Predictions"] --> Scanner["Fairness Scanner"]
+    Scanner -->|Bias Found| Mitigate["Reweighting / Mitigation"]
+    Mitigate --> Data
+    Scanner -->|Clear| Pass["Verified Fair Result"]
+```
+
+### 4. Explainability (XAI) & Interpretability Hub
+Generating human-readable reasoning traces (SHAP/LIME) to provide transparency into complex AI decision-making.
+
+```mermaid
+graph LR
+    Input["AI Decision"] --> Xai["XAI Resolver"]
+    Xai --> Trace["Reasoning Trace (Traceability)"]
+    Trace --> User["Human Auditor / User"]
+```
+
+### 5. Safety & Toxicity Shield
+Real-time content moderation and ethical boundary enforcement to prevent harmful or misaligned AI outputs.
+
+```mermaid
+graph LR
+    Output["Raw AI Output"] --> Shield["Safety Barrier"]
+    Shield -->|Harmful| Block["Block & Redact"]
+    Shield -->|Safe| Deliver["Deliver Verified Content"]
+```
+
+### 6. Adversarial Robustness Testing
+Rigorous testing of AI models against prompt injection, data poisoning, and model inversion attacks.
+
+```mermaid
+graph TD
+    Model["Target Model"] --> Lab["Robustness Lab"]
+    Lab -->|Attack| P1["Prompt Injection Sim"]
+    Lab -->|Attack| P2["Data Poisoning Sim"]
+    P1 & P2 --> Score["Robustness Score"]
+```
+
+### 7. Institutional AI Scorecard
+Grading organizational AI models on key trustworthiness indicators: Safety, Ethics, Fairness, and Accuracy.
+
+```mermaid
+graph TD
+    Post["Trust Posture: 88%"] --> Risk["Critical Gap: 12%"]
+    Post --- M1["Safety (95%)"]
+    Post --- M2["Fairness (78%)"]
+    Post --- M3["Explainability (90%)"]
+```
+
+### 8. Identity & RBAC for AI Governance
+Managing fine-grained access to ethical findings and model controls between AI developers and ethics officers.
+
+```mermaid
+graph TD
+    Officer["Ethics Officer"] --> Policy["Global Ethical Guardrails"]
+    Scientist["Data Scientist"] --> Audit["Model-Specific Audits"]
+    Auditor["Compliance Team"] --> Report["Governance Reports"]
+```
+
+### 9. Compliance Reporting (EU AI Act / NIST AI RMF)
+Generating institutional evidence for emerging AI regulations and ethical frameworks from live evaluation data.
+
+```mermaid
+graph LR
+    Data["Evaluation Data"] --> Aggregator["Compliance Aggregator"]
+    Aggregator --> EuAi["EU AI Act Readiness"]
+    Aggregator --> Nist["NIST AI RMF Attestation"]
+```
+
+### 10. IaC Deployment: Toolkit-as-Code Framework
+Using Terraform to deploy and manage the versioned distribution of the AI ethics and audit infrastructure.
+
+```mermaid
+graph LR
+    HCL["Infrastructure Code"] --> TF["Terraform Apply"]
+    TF --> Engine["Ethics Gateway Hub"]
+    Engine --> Scanners["Distributed Evaluation Workers"]
+```
+
+### 11. Metadata Lake for Forensic AI Audit
+Storing long-term records of every AI decision, bias scan, and safety violation for institutional auditing.
+
+```mermaid
+graph LR
+    Event["AI Decision Event"] --> Stream["Forensic Stream"]
+    Stream --> Lake["AI Metadata Lake"]
+    Lake --> Trends["Ethical Performance Trends"]
+```
 
 ---
 
 ## 🏛️ Core Responsible AI Pillars
 
-1. **Automated Bias Detection**: Continuous evaluation of model outputs for demographic parity and fairness violations with automated flagging.
-2. **Safety & Toxicity Shield**: High-frequency content moderation and toxicity suppression engine to block harmful or misaligned outputs.
-3. **Explainability & Interpretability**: Reasoning trace generation and feature importance simulation to provide transparency into AI decision processes.
-4. **Multi-Dimensional Risk Scoring**: Dynamic risk assessment model that calculates risk based on behavioral indicators, model sensitivity, and policy compliance.
-5. **AI Policy Enforcement**: Code-driven governance engine that applies "Block/Allow/Flag" actions based on ethical boundaries and regulatory guidelines.
-6. **Decision Traceability & Audit**: Immutable logging of every AI decision and ethical evaluation to ensure regulatory readiness and institutional accountability.
-
----
-
-## 📐 Architecture Storytelling: 50+ Advanced Diagrams
-
-### 1. The Responsible AI Trust Pipeline
-*The flow from raw AI output to ethical verification.*
-```mermaid
-graph TD
-    subgraph "AI System"
-        Model[AI Model / LLM]
-        Output[Raw Output]
-    end
-
-    subgraph "Trust Layer"
-        Bias[Bias Detection]
-        Safety[Safety Filtering]
-        Explain[Explainability Engine]
-    end
-
-    subgraph "Governance Control"
-        Risk[Risk Scoring]
-        Policy[Policy Enforcement]
-        Audit[Audit Logging]
-    end
-
-    Model -->|1. Generate| Output
-    Output -->|2. Evaluate| Bias
-    Output -->|3. Filter| Safety
-    Output -->|4. Trace| Explain
-    Bias & Safety & Explain -->|5. Assess| Risk
-    Risk -->|6. Enforce| Policy
-    Policy -->|7. Verified Result| User[End User / App]
-    Policy -->|8. Log Event| Audit
-```
-
-### 2. Bias Detection & Fairness Model
-*Scanning outputs for demographic markers and parity violations.*
-```mermaid
-graph TD
-    Text[AI Output Text] --> Scanner[Marker Scanner]
-    Scanner -->|Gender| G[Fairness Check]
-    Scanner -->|Ethnicity| E[Fairness Check]
-    Scanner -->|Age| A[Fairness Check]
-    G & E & A --> Score[Fairness Score]
-    Score --> Decision{Pass/Fail}
-```
-
-### 3. Safety & Toxicity Filtering Flow
-*Immediate suppression of harmful content.*
-```mermaid
-graph LR
-    Output[AI Output] --> Rules[Safety Rule Engine]
-    Rules -->|Toxic| Block[Action: BLOCK]
-    Rules -->|Safe| Allow[Action: ALLOW]
-    Rules -->|Ambiguous| Flag[Action: FLAG & REVIEW]
-```
-
-### 4. Risk Scoring & Remediation Logic
-```mermaid
-graph TD
-    B[Bias Score] --> Risk[Risk Hub]
-    T[Toxicity Score] --> Risk
-    D[Drift Signal] --> Risk
-    Risk -->|>0.8| Crit[Critical Risk: Halt System]
-    Risk -->|0.5-0.8| High[High Risk: Human Review]
-    Risk -->|<0.5| Low[Low Risk: Monitor]
-```
-
-### 5. Multi-Framework Compliance Mapping
-```mermaid
-graph LR
-    Action[AI Action] --> Map{Compliance Hub}
-    Map -->|NIST| R1[NIST AI RMF]
-    Map -->|EU| R2[EU AI Act]
-    Map -->|Internal| R3[Corp Ethics Policy]
-```
-
-### 6. Explainability Trace Generation
-```mermaid
-graph LR
-    Input[Input] --> Intent[Intent Detection]
-    Intent --> Logic[Applied Logic]
-    Logic --> Context[Context Retrieval]
-    Context --> Result[Final Synthesis]
-```
-
-### 7. Evaluation: Continuous Bias Check
-```mermaid
-graph LR
-    C[Cont] --> B[Bias]
-```
-
-### 8. Governance: Policy-as-Code
-```mermaid
-graph LR
-    P[Poli] --> G[Gove]
-```
-
-### 9. Component: Bias Engine
-```mermaid
-graph LR
-    C[Comp] --> B[Bias]
-```
-
-### 10. Component: Safety Engine
-```mermaid
-graph LR
-    C[Comp] --> S[Safe]
-```
-
-### 11. Component: Explain Engine
-```mermaid
-graph LR
-    C[Comp] --> E[Expl]
-```
-
-### 12. Component: Risk Engine
-```mermaid
-graph LR
-    C[Comp] --> R[Risk]
-```
-
-### 13. Logic: Fairness Calculation
-```mermaid
-graph LR
-    L[Logi] --> F[Fair]
-```
-
-### 14. Logic: Toxicity Scoring
-```mermaid
-graph LR
-    L[Logi] --> T[Toxi]
-```
-
-### 15. Logic: Reasoning Trace Synthesis
-```mermaid
-graph LR
-    L[Logi] --> R[Reas]
-```
-
-### 16. Logic: Remediation Trigger
-```mermaid
-graph LR
-    L[Logi] --> R[Reme]
-```
-
-### 17. Architecture: Centralized Ethics Hub
-```mermaid
-graph LR
-    A[Arch] --> C[Cent]
-```
-
-### 18. Architecture: Real-time Trust Guard
-```mermaid
-graph LR
-    A[Arch] --> R[Real]
-```
-
-### 19. Architecture: Decision Audit Trace
-```mermaid
-graph LR
-    A[Arch] --> D[Deci]
-```
-
-### 20. Pattern: Ethics-by-Design
-```mermaid
-graph LR
-    P[Patt] --> E[Ethi]
-```
-
-### 21. Pattern: Automated Safety Barrier
-```mermaid
-graph LR
-    P[Patt] --> A[Auto]
-```
-
-### 22. Pattern: Human-in-the-loop Governance
-```mermaid
-graph LR
-    P[Patt] --> H[Huma]
-```
-
-### 23. Security: RBAC-enforced AI Access
-```mermaid
-graph LR
-    S[Secu] --> R[RBAC]
-```
-
-### 24. Security: Encrypted Audit Records
-```mermaid
-graph LR
-    S[Secu] --> E[Encr]
-```
-
-### 25. Security: Secure Policy Distribution
-```mermaid
-graph LR
-    S[Secu] --> S[Secu]
-```
-
-### 26. Feature: Global Ethics Scorecard
-```mermaid
-graph LR
-    F[Feat] --> G[Glob]
-```
-
-### 27. Feature: Bias Mitigation Roadmap
-```mermaid
-graph LR
-    F[Feat] --> B[Bias]
-```
-
-### 28. Feature: Safety Violation Heatmap
-```mermaid
-graph LR
-    F[Feat] --> S[Safe]
-```
-
-### 29. Compliance: AI Transparency Log
-```mermaid
-graph LR
-    C[Comp] --> A[AITr]
-```
-
-### 30. Compliance: EU AI Act Readiness
-```mermaid
-graph LR
-    C[Comp] --> EUAI[EUAI]
-```
-
-### 31. Infrastructure: Redis Evaluation Cache
-```mermaid
-graph LR
-    I[Infr] --> R[Redi]
-```
-
-### 32. Infrastructure: Postgres Ethics Hub
-```mermaid
-graph LR
-    I[Infr] --> P[Post]
-```
-
-### 33. Deployment: Kubernetes Ethics Pods
-```mermaid
-graph LR
-    D[Depl] --> K[Kube]
-```
-
-### 34. Deployment: Multi-Region Trust Sync
-```mermaid
-graph LR
-    D[Depl] --> M[Mult]
-```
-
-### 35. Monitoring: Fairness Health Dashboard
-```mermaid
-graph LR
-    M[Moni] --> F[Fair]
-```
-
-### 36. Monitoring: Safety Latency Heatmap
-```mermaid
-graph LR
-    M[Moni] --> S[Safe]
-```
-
-### 37. UI: Ethics Overview Dashboard
-```mermaid
-graph LR
-    U[UI] --> E[Ethi]
-```
-
-### 38. UI: Bias Analysis Workspace
-```mermaid
-graph LR
-    U[UI] --> B[Bias]
-```
-
-### 39. UI: Safety Filter Management
-```mermaid
-graph LR
-    U[UI] --> S[Safe]
-```
-
-### 40. UI: Explainability Trace Viewer
-```mermaid
-graph LR
-    U[UI] --> E[Expl]
-```
-
-### 41. CI/CD: AI ethics code build pipeline
-```mermaid
-graph LR
-    C[CICD] --> E[Ethi]
-```
-
-### 42. CI/CD: Model trust validation pipeline
-```mermaid
-graph LR
-    C[CICD] --> M[Mode]
-```
-
-### 43. Strategy: Trust-First AI
-```mermaid
-graph LR
-    S[Stra] --> T[Trus]
-```
-
-### 44. Strategy: Value-Aligned Development
-```mermaid
-graph LR
-    S[Stra] --> V[Valu]
-```
-
-### 45. Feature: Auto-mitigation for Bias
-```mermaid
-graph LR
-    F[Feat] --> A[Auto]
-```
-
-### 46. Feature: Toxicity Score Thresholding
-```mermaid
-graph LR
-    F[Feat] --> T[Toxi]
-```
-
-### 47. Feature: Multi-Model Fairness Comparison
-```mermaid
-graph LR
-    F[Feat] --> M[Mult]
-```
-
-### 48. Logic: Sentiment Neutralization
-```mermaid
-graph LR
-    L[Logi] --> S[Sent]
-```
-
-### 49. Data Model: AI Evaluation Entity
-```mermaid
-graph LR
-    D[Data] --> A[AIEv]
-```
-
-### 50. Enterprise Model Trustworthiness
-```mermaid
-graph LR
-    E[Entr] --> M[Mode]
-```
+1.  **Automated Bias Detection**: Continuous evaluation of model outputs for demographic parity and fairness violations.
+2.  **Safety & Toxicity Shield**: High-frequency content moderation and toxicity suppression to block harmful outputs.
+3.  **Explainability & Interpretability**: Reasoning trace generation to provide transparency into AI decision processes.
+4.  **Multi-Dimensional Risk Scoring**: Dynamic assessment model calculating risk based on behavioral and compliance signals.
+5.  **AI Policy Enforcement**: Code-driven governance engine applying ethical boundaries and regulatory guidelines.
+6.  **Decision Traceability & Audit**: Immutable logging of every AI decision and ethical evaluation for accountability.
 
 ---
 
 ## 🛠️ Technical Stack & Implementation
 
 ### Ethics Engine & APIs
-- **Framework**: Python 3.11+ / FastAPI.
-- **Bias Engine**: Demographic marker scanning and parity evaluation logic.
-- **Safety Engine**: High-frequency toxicity detection and content moderation hub.
-- **Explainability Hub**: Reasoning trace synthesis and feature importance simulation.
-- **Risk Hub**: Multidimensional risk calculation based on behavioral and compliance signals.
-- **Cache**: Redis for high-speed evaluation caching and policy distribution.
-- **Persistence**: PostgreSQL for evaluation history, audit logs, and governance metadata.
-- **Identity**: OIDC / JWT with RBAC for granular ethics control.
+*   **Framework**: Python 3.11+ / FastAPI.
+*   **Bias Engine**: Demographic marker scanning and parity evaluation logic (Fairlearn/AIF360).
+*   **Safety Engine**: High-frequency toxicity detection and content moderation hub.
+*   **Explainability Hub**: Reasoning trace synthesis and feature importance simulation (SHAP/LIME).
+*   **State Management**: PostgreSQL (Metadata Lake) and Redis (Evaluation Cache).
 
-### Frontend (Responsible AI Dashboard)
-- **Framework**: React 18 / Vite.
-- **Theme**: Dark Teal / Slate (Strategic Ethics aesthetic).
-- **Visualization**: Recharts for fairness indices and violation heatmaps.
+### Ethics Dashboard (UI)
+*   **Framework**: React 18 / Vite.
+*   **Theme**: Dark Teal / Slate (Strategic Ethics aesthetic).
+*   **Visualization**: Recharts for fairness indices and violation heatmaps.
 
-### Infrastructure
-- **Runtime**: AWS EKS (Kubernetes).
-- **Deployment**: Helm charts for engine and dashboard distribution.
-- **IaC**: Terraform (Modular with Governance focus).
+### Infrastructure & DevOps
+*   **Runtime**: AWS EKS or Azure Kubernetes Service (AKS).
+*   **IaC**: Modular Terraform for deploying the ethics hub and worker distributions.
+
+---
+
+## 🏗️ IaC Mapping (Module Structure)
+
+| Module | Purpose | Real Services |
+| :--- | :--- | :--- |
+| **`infrastructure/ethics`** | Central management plane | EKS, PostgreSQL, Redis |
+| **`infrastructure/evaluators`** | Distributed audit workers | Lambda, SageMaker, Batch |
+| **`infrastructure/monitoring`** | Safety and drift metrics | CloudWatch, Prometheus |
+| **`infrastructure/auditing`** | Forensic decision sinks | S3, Athena, Quicksight |
 
 ---
 
 ## 🚀 Deployment Guide
 
-### Local Development
+### Local Principal Environment
 ```bash
-# Clone the repository
+# Clone the ethics platform
 git clone https://github.com/devopstrio/responsible-ai-toolkit.git
 cd responsible-ai-toolkit
 
-# Setup environment
+# Configure environment
 cp .env.example .env
 
-# Launch the Ethics stack (API, Engines, DB, Redis, UI)
+# Launch the Ethics stack
 make up
 
-# Run a sample bias evaluation
+# Run a sample bias evaluation simulation
 make evaluate-bias
 ```
+
 Access the Responsible AI Dashboard at `http://localhost:3000`.
 
 ---
 
 ## 📜 License
 Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+<div align="center">
+  <p>© 2026 Devopstrio. All rights reserved.</p>
+</div>
